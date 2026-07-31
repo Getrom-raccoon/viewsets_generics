@@ -9,7 +9,10 @@ class PaymentSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Payment
-        fields = ['id', 'payment_date', 'course', 'lesson', 'course_detail', 'lesson_detail', 'amount', 'payment_method']
+        fields = [
+            'id', 'email', 'phone', 'city', 'avatar',
+            'is_active', 'is_staff', 'payments'
+        ]
 
 
 class UserSerializer(serializers.ModelSerializer):
