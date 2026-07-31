@@ -15,7 +15,12 @@ def send_course_update_email(course_id, user_id, course_title):
     """Отправка письма пользователю об обновлении курса"""
     user = User.objects.get(id=user_id)
     subject = f'Обновление курса "{course_title}"'
-    message = f'Здравствуйте, {user.email}!\n\nКурс "{course_title}" был обновлён. Зайдите и посмотрите новые материалы.\n\nС уважением, команда LMS.'
+    message = (
+        f'Здравствуйте, {user.email}!\n\n'
+        f'Курс "{course_title}" был обновлён. '
+        f'Зайдите и посмотрите новые материалы.\n\n'
+        f'С уважением, команда LMS.'
+    )
     send_mail(
         subject=subject,
         message=message,

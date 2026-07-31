@@ -2,6 +2,8 @@ from datetime import timedelta
 import os
 from pathlib import Path
 from dotenv import load_dotenv
+from datetime import timedelta
+from celery.schedules import crontab
 
 load_dotenv()
 
@@ -116,9 +118,6 @@ SPECTACULAR_SETTINGS = {
     'VERSION': '1.0.0',
     'SERVE_INCLUDE_SCHEMA': False,
 }
-
-import os
-from celery.schedules import crontab
 
 # Redis
 REDIS_HOST = os.getenv('REDIS_HOST', 'localhost')
